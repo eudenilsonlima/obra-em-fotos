@@ -51,7 +51,7 @@ form{display:grid;gap:14px}.ck{display:flex;gap:10px;align-items:flex-start;font
 <header class="band"><div class="in two"><div class="txt"><div class="nome">Obra em Fotos</div>
 <h1>As fotos da obra viram relatório em PDF</h1>
 <p>A IA sugere as legendas. Você confere e envia ao cliente um documento com capa, sumário e lugar para assinar.</p>
-<a class="btn p" href="#lista">Entrar na lista de interessados</a><p style="font-size:15px">Ainda não está à venda. Quem entrar na lista fica sabendo primeiro.</p></div>
+<a class="btn p" href="#lista">Entrar na lista de interessados</a><p style="font-size:15px">Ainda não está à venda. Quem entrar na lista recebe um e-mail quando abrir.</p></div>
 <img class="capa" src="capa.jpg" width="620" height="877" alt="Capa de um relatório de exemplo, com logo, desenho de um prédio, nome da obra e data"></div></header>
 <main>
 <section class="band"><div class="in"><h2>Veja um relatório pronto</h2><p style="margin-top:8px;color:var(--mut)">Exemplo com desenhos e dados fictícios.</p><ul class="pgs"><li><img src="identificacao.jpg" width="620" height="877" loading="lazy" alt="Página de exemplo: Identificação das empresas"><span>Identificação das empresas</span></li><li><img src="sumario.jpg" width="620" height="877" loading="lazy" alt="Página de exemplo: Sumário"><span>Sumário</span></li><li><img src="fotos.jpg" width="620" height="877" loading="lazy" alt="Página de exemplo: Fotos por serviço"><span>Fotos por serviço</span></li><li><img src="assinaturas.jpg" width="620" height="877" loading="lazy" alt="Página de exemplo: Assinaturas"><span>Assinaturas</span></li></ul></div></section>
@@ -85,6 +85,6 @@ $('f').onsubmit=async e=>{e.preventDefault();if($('site').value)return;
  falta.forEach(([i,ok])=>ok?$(i).removeAttribute('aria-invalid'):$(i).setAttribute('aria-invalid','true'));const x=falta.find(a=>!a[1]);$('erro').textContent=x?x[2]:'';if(x){$(x[0]).focus();return}
  $('env').disabled=true;
  try{if(ENVIO){const r=await fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json',apikey:CHAVE},body:JSON.stringify({...v,aceite:true,texto:'v1'})});if(!r.ok)throw 0}
-  $('f').hidden=true;$('ok').hidden=false;$('ok').textContent=ENVIO?'Pronto, você está na lista. Vamos avisar por e-mail quando abrir.':'Esta é uma prévia da página. Nada foi enviado nem guardado.';$('ok').focus()
+  $('f').hidden=true;$('ok').hidden=false;$('ok').textContent=ENVIO?'Pronto, seu cadastro foi feito. Você não vai receber e-mail agora: só vamos escrever quando a ferramenta abrir.':'Esta é uma prévia da página. Nada foi enviado nem guardado.';$('ok').focus()
  }catch{$('erro').textContent='Não deu para enviar agora. Tente de novo em alguns minutos.'}$('env').disabled=false};
 </script></body></html>
