@@ -3,6 +3,7 @@
 <title>Obra em Fotos: lista de interessados</title>
 <meta name="description" content="Transforme as fotos da obra em um relatório em PDF com capa, sumário, legendas e assinaturas. Entre na lista de interessados.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://eudenilsonlima.github.io/obra-em-fotos/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light;--o:#ff7a1a;--ink:#1c2430;--mut:#566070;--line:#d9dde3;--soft:#fff1e6}
@@ -66,13 +67,15 @@ form{display:grid;gap:14px}.ck{display:flex;gap:10px;align-items:flex-start;font
 <label>E-mail<input id="email" type="email" autocomplete="email" maxlength="120"></label>
 <label>O que você faz<select id="perfil"><option value="">Escolha</option><option>Engenharia ou arquitetura</option><option>Construtora ou empreiteira</option><option>Fachada ou manutenção</option><option>Condomínio</option><option>Outro</option></select></label>
 <label>Quantos relatórios você faz por mês<select id="qtd"><option value="">Escolha</option><option>Nenhum ainda</option><option>1 a 3</option><option>4 a 10</option><option>Mais de 10</option></select></label>
+<label>Como você faz esses relatórios hoje? (opcional)<textarea id="como" maxlength="300"></textarea></label>
 <label class="pega" aria-hidden="true">Não preencha<input id="site" tabindex="-1" autocomplete="off"></label>
 <label class="ck"><input id="aceite" type="checkbox"><span>Quero receber e-mails sobre o lançamento e li o <a href="#privacidade">aviso de privacidade</a>.</span></label>
 <p class="erro" id="erro" role="alert"></p><button class="p" id="env">Entrar na lista</button></form><div id="ok" tabindex="-1" hidden></div></div></div></section>
-<section class="band" style="padding-top:0"><div class="in"><h2 style="margin-bottom:18px">Perguntas comuns</h2>
+<section class="band soft"><div class="in"><h2>Guias grátis</h2><ul class="l" style="margin-top:16px;font-size:18px"><li><a href="modelo-relatorio-fotografico-de-obra.html">Modelo de relatório em Word</a></li><li><a href="como-fazer-relatorio-fotografico-de-obra.html">Como fazer o relatório, passo a passo</a></li><li><a href="relatorio-fotografico-ou-laudo.html">Relatório fotográfico ou laudo?</a></li></ul></div></section>
+<section class="band"><div class="in"><h2 style="margin-bottom:18px">Perguntas comuns</h2>
 <details><summary>É um laudo técnico?</summary><p>Não. É um relatório fotográfico. Laudo precisa de um profissional habilitado, com registro no conselho.</p></details>
 <details><summary>A IA pode errar a legenda?</summary><p>Pode. Por isso toda legenda pode ser corrigida, e você confere antes de baixar.</p></details>
-<details id="privacidade"><summary>Aviso de privacidade</summary><p><b>Quem cuida dos dados:</b> Denilson Ferreira de Lima, <a href="mailto:contato.obraemfotos@gmail.com">contato.obraemfotos@gmail.com</a>.</p><p><b>O que guardamos:</b> nome, e-mail, o que você faz e quantos relatórios faz por mês.</p><p><b>Para quê:</b> avisar sobre o lançamento e entender o interesse, com o seu consentimento. Não vendemos os seus dados.</p><p><b>Por quanto tempo:</b> até 6 meses depois do cadastro, ou até você pedir para sair.</p><p><b>Seus direitos:</b> ver, corrigir ou apagar os dados e retirar o consentimento, pelo e-mail de contato acima.</p><p><b>Onde ficam:</b> no Supabase, em servidores nos Estados Unidos.</p></details></div></section></main>
+<details id="privacidade"><summary>Aviso de privacidade</summary><p><b>Quem cuida dos dados:</b> Denilson Ferreira de Lima, <a href="mailto:contato.obraemfotos@gmail.com">contato.obraemfotos@gmail.com</a>.</p><p><b>O que guardamos:</b> nome, e-mail, o que você faz e quantos relatórios faz por mês. Se você quiser contar, também como faz os relatórios hoje.</p><p><b>Para quê:</b> avisar sobre o lançamento e entender o interesse, com o seu consentimento. Não vendemos os seus dados.</p><p><b>Por quanto tempo:</b> até 6 meses depois do cadastro, ou até você pedir para sair.</p><p><b>Seus direitos:</b> ver, corrigir ou apagar os dados e retirar o consentimento, pelo e-mail de contato acima.</p><p><b>Onde ficam:</b> no Supabase, em servidores nos Estados Unidos.</p></details></div></section></main>
 <footer class="band"><div class="in">Obra em Fotos · <a href="#privacidade" style="color:#fff">Aviso de privacidade</a></div></footer>
 <script>
 // Chave pública: só permite acrescentar um cadastro, nunca ler a lista.
@@ -80,11 +83,11 @@ const ENVIO='https://hvihwzvyvlxwutgssfmc.supabase.co/rest/v1/rpc/entrar_na_list
 const $=i=>document.getElementById(i),abre=()=>{if(location.hash=='#privacidade')$('privacidade').open=true};addEventListener('hashchange',abre);abre();
 document.querySelectorAll('a[href="#privacidade"]').forEach(a=>a.addEventListener('click',()=>$('privacidade').open=true));
 $('f').onsubmit=async e=>{e.preventDefault();if($('site').value)return;
- const v={nome:$('nome').value.trim(),email:$('email').value.trim(),perfil:$('perfil').value,qtd:$('qtd').value};
+ const v={nome:$('nome').value.trim(),email:$('email').value.trim(),perfil:$('perfil').value,qtd:$('qtd').value,como:$('como').value.trim()};
  const falta=[['nome',v.nome,'Escreva o seu nome.'],['email',/^\S+@\S+\.\S+$/.test(v.email),'Confira o e-mail.'],['perfil',v.perfil,'Escolha o que você faz.'],['qtd',v.qtd,'Escolha quantos relatórios você faz.'],['aceite',$('aceite').checked,'Marque a caixa para podermos escrever para você.']];
  falta.forEach(([i,ok])=>ok?$(i).removeAttribute('aria-invalid'):$(i).setAttribute('aria-invalid','true'));const x=falta.find(a=>!a[1]);$('erro').textContent=x?x[2]:'';if(x){$(x[0]).focus();return}
  $('env').disabled=true;
- try{if(ENVIO){const r=await fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json',apikey:CHAVE},body:JSON.stringify({...v,aceite:true,texto:'v1'})});if(!r.ok)throw 0}
+ try{if(ENVIO){const r=await fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json',apikey:CHAVE},body:JSON.stringify({...v,aceite:true,texto:'v2'})});if(!r.ok)throw 0}
   $('f').hidden=true;$('ok').hidden=false;$('ok').textContent=ENVIO?'Pronto, seu cadastro foi feito. Você não vai receber e-mail agora: só vamos escrever quando a ferramenta abrir.':'Esta é uma prévia da página. Nada foi enviado nem guardado.';$('ok').focus()
  }catch{$('erro').textContent='Não deu para enviar agora. Tente de novo em alguns minutos.'}$('env').disabled=false};
 </script></body></html>
